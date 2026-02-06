@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SpiceRoute - Premium Indian Cuisine</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <header>
+        <div class="logo">SpiceRoute <i class="fa-solid fa-pepper-hot"></i></div>
+        <nav>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#menu">Menu</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li id="cartBtnWrapper" style="position: relative; cursor: pointer;">
+                    <i class="fa-solid fa-shopping-cart"></i>
+                    <span id="cartCount" class="badge">0</span>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="home" class="hero">
+        <h1>Taste the Tradition</h1>
+        <p>Experience the finest Indian cuisine with a modern twist.</p>
+        <a href="#menu" class="btn">Order Now</a>
+    </section>
+
+    <section id="menu">
+        <h2 class="section-title">Our Specialties</h2>
+        
+        <div class="menu-grid">
+            <!-- Biryanis -->
+            <div class="menu-item">
+                <h3>Hyderabadi Chicken Biryani</h3>
+                <p>Aromatic basmati rice cooked with tender chicken and authentic spices.</p>
+                <span class="price">$16.99</span>
+                <button class="btn-add" onclick="orderModule.addToCart('Hyderabadi Chicken Biryani', 16.99)">Add to Cart</button>
+            </div>
+            <div class="menu-item">
+                <h3>Mutton Biryani</h3>
+                <p>Succulent pieces of mutton layered with saffron-infused rice.</p>
+                <span class="price">$18.99</span>
+                <button class="btn-add" onclick="orderModule.addToCart('Mutton Biryani', 18.99)">Add to Cart</button>
+            </div>
+            <div class="menu-item">
+                <h3>Veg Dum Biryani</h3>
+                <p>Fresh vegetables marinated in spices and slow-cooked with rice.</p>
+                <span class="price">$14.99</span>
+                <button class="btn-add" onclick="orderModule.addToCart('Veg Dum Biryani', 14.99)">Add to Cart</button>
+            </div>
+
+            <!-- Curries -->
+            <div class="menu-item">
+                <h3>Butter Chicken</h3>
+                <p>Classic tandoori chicken in a rich, creamy tomato gravy.</p>
+                <span class="price">$17.99</span>
+                <button class="btn-add" onclick="orderModule.addToCart('Butter Chicken', 17.99)">Add to Cart</button>
+            </div>
+            <div class="menu-item">
+                <h3>Paneer Tikka Masala</h3>
+                <p>Grilled paneer cubes simmered in a spicy onion-tomato sauce.</p>
+                <span class="price">$15.99</span>
+                <button class="btn-add" onclick="orderModule.addToCart('Paneer Tikka Masala', 15.99)">Add to Cart</button>
+            </div>
+            <div class="menu-item">
+                <h3>Dal Makhani</h3>
+                <p>Black lentils slow-cooked overnight with butter and cream.</p>
+                <span class="price">$13.99</span>
+                <button class="btn-add" onclick="orderModule.addToCart('Dal Makhani', 13.99)">Add to Cart</button>
+            </div>
+            <div class="menu-item">
+                <h3>Rogan Josh</h3>
+                <p>Aromatic Kashmiri lamb curry with distinct flavors of fennel and ginger.</p>
+                <span class="price">$19.99</span>
+                <button class="btn-add" onclick="orderModule.addToCart('Rogan Josh', 19.99)">Add to Cart</button>
+            </div>
+            
+             <!-- Beverages -->
+            <div class="menu-item">
+                <h3>Hot Coffee</h3>
+                <p>Freshly brewed premium coffee beans.</p>
+                <span class="price">$3.99</span>
+                <button class="btn-add" onclick="orderModule.addToCart('Hot Coffee', 3.99)">Add to Cart</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" style="padding: 5rem 5%; background: rgba(255,255,255,0.02);">
+        <h2 class="section-title">About SpiceRoute</h2>
+        <div style="max-width: 800px; margin: 0 auto; text-align: center; color: #ddd; line-height: 1.8;">
+            <p>Founded in 2026, <strong>SpiceRoute</strong> brings the authentic flavors of India to your plate. We believe in using traditional cooking methods combined with modern culinary techniques to create an unforgettable dining experience.</p>
+            <br>
+            <p>Our chefs are passionate about spices and dedicated to quality, sourcing the freshest ingredients to ensure every dish is a masterpiece.</p>
+        </div>
+    </section>
+
+    <section id="contact" style="padding: 5rem 5%;">
+        <h2 class="section-title">Contact Us</h2>
+        <div style="text-align: center; color: #ddd;">
+            <p style="font-size: 1.2rem; margin-bottom: 1rem;"><i class="fa-solid fa-phone"></i> Call us for reservations:</p>
+            <p style="font-size: 2.5rem; color: var(--primary); font-weight: bold; letter-spacing: 2px;">+1 (555) 987-6543</p>
+            <p style="margin-top: 1rem; font-size: 1.1rem;"><i class="fa-solid fa-location-dot"></i> 123 Spice Street, Flavor Town</p>
+        </div>
+    </section>
+
+    <!-- Cart Modal -->
+    <div id="cartModal" class="cart-modal">
+        <div class="cart-header">
+            <h2>Your Cart</h2>
+            <i class="fa-solid fa-xmark" id="closeCart" style="cursor: pointer;"></i>
+        </div>
+        <div id="cartItems" class="cart-items">
+            <!-- Items will be injected here -->
+            <p style="text-align:center; color: #888;">Your cart is empty.</p>
+        </div>
+        <div class="cart-footer">
+            <div class="total-row">
+                <span>Total:</span>
+                <span id="cartTotal">$0.00</span>
+            </div>
+            <button id="checkoutBtn" class="btn-checkout">Proceed to Checkout</button>
+        </div>
+    </div>
+    
+    <!-- Checkout Modal -->
+    <div id="checkoutModal" class="modal-overlay">
+        <div class="modal-content">
+            <h2>Checkout</h2>
+            <form id="checkoutForm">
+                <div class="form-group">
+                    <label>Name</label>
+                    <input type="text" id="custName" required>
+                </div>
+                <div class="form-group">
+                    <label>Address</label>
+                    <input type="text" id="custAddress" required>
+                </div>
+                <div class="form-group">
+                    <label>Payment Method</label>
+                    <select id="paymentMethod">
+                        <option value="card">Credit Card (Mock)</option>
+                        <option value="cash">Cash on Delivery</option>
+                    </select>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn-cancel" id="cancelCheckout">Cancel</button>
+                    <button type="submit" class="btn-confirm">Place Order</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Chat Widget -->
+    <div id="chatBtn" class="chat-widget-btn">
+        <i class="fa-solid fa-robot" style="color: white; font-size: 1.5rem;"></i>
+    </div>
+
+    <div id="chatBox" class="chat-box">
+        <div class="chat-header">
+            <span>Customer Support AI</span>
+            <i class="fa-solid fa-xmark" id="closeChat" style="cursor: pointer;"></i>
+        </div>
+        <div id="chatMessages" class="chat-messages">
+            <div class="message bot-message">Hello! I can help you with menu items, store hours, or our location.</div>
+        </div>
+        <div class="chat-input">
+            <input type="text" id="chatInput" placeholder="Type a message...">
+            <button id="sendBtn"><i class="fa-solid fa-paper-plane"></i></button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
